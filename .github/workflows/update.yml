@@ -6,9 +6,10 @@ name: Update and publish
 
 on:
   schedule:
-    - cron: '30 22 * * *'   # 07:30 JST
-    - cron: '30 3 * * *'    # 12:30 JST
-    - cron: '30 8 * * *'    # 17:30 JST
+    # :17 instead of :00/:30 - the popular minutes are the most delayed by GitHub's scheduler
+    - cron: '17 22 * * *'   # 07:17 JST
+    - cron: '17 3 * * *'    # 12:17 JST
+    - cron: '17 8 * * *'    # 17:17 JST
   workflow_dispatch:
   push:
     branches: [main]

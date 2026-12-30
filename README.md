@@ -101,7 +101,7 @@ GitHub（無料）にファイルを置くと、GitHub のサーバーが 1 日 
 
 ### 公開版の仕組みと注意
 
-- `.github/workflows/update.yml` が GitHub Actions 上で毎日 7:30 / 12:30 / 17:30（日本時間。数分〜数十分遅れることがあります）に `update.ps1 -Public` を実行し、GitHub Pages に配置します。履歴データは `data` ブランチに保存されます。
+- `.github/workflows/update.yml` が GitHub Actions 上で毎日 7:17 / 12:17 / 17:17 ごろ（日本時間。GitHub 側の混雑により数十分〜数時間遅れることがあります）に `update.ps1 -Public` を実行し、GitHub Pages に配置します。履歴データは `data` ブランチに保存されます。
 - 公開 URL は `https://<GitHub のユーザー名>.github.io/yakkyoku-info-board/` です。誰でも閲覧できる公開ページになります（リポジトリも公開）。公開リポジトリでは GitHub Actions の実行時間は無料です。
 - 公開版では、ニュースサイト（薬事日報・薬読・ドラビズ・日経DI）の記事は見出しとリンクのみ表示します（本文の抜粋を公開すると転載にあたるおそれがあるため）。
 - 情報源や分類ルール（`sources.json`）、画面を変更したら、もう一度 `GitHubに公開.bat` を実行すると反映されます。
