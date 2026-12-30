@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>薬局情報ボード</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">薬</span>
+    <div class="brand-text">
+      <h1>薬局情報ボード</h1>
+      <p class="sub">調剤報酬・疑義解釈 / 安全性・DI / 供給・出荷調整 / 法令・通知 / 業界ニュース</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="updated" id="updatedInfo">データ未取得</div>
+    <button class="btn" id="btnWatch" type="button">注目キーワード</button>
+    <button class="btn" id="btnHowTo" type="button">更新のしかた</button>
+    <button class="btn icon" id="btnTheme" type="button" title="表示モード切替（自動 / ライト / ダーク）" aria-label="表示モード切替">◐</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="cats" id="catNav" aria-label="カテゴリ"></nav>
+    <section class="srcbox">
+      <h2>情報源
+        <span class="srcbox-actions">
+          <button class="link" id="btnSrcAll" type="button">すべて</button>
+          <button class="link" id="btnSrcNone" type="button">なし</button>
+        </span>
+      </h2>
+      <div id="srcList"></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar" id="toolbar">
+      <div class="search">
+        <input type="search" id="q" placeholder="キーワードで絞り込み（例：出荷停止、疑義解釈、薬価）" autocomplete="off" aria-label="検索">
+      </div>
+      <select id="period" aria-label="期間">
+        <option value="1">今日</option>
+        <option value="3">3日間</option>
+        <option value="7">1週間</option>
+        <option value="30">1か月</option>
+        <option value="90">3か月</option>
+        <option value="365">1年</option>
+        <option value="all">すべて</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="onlyImportant"> 重要のみ</label>
+      <label class="chk"><input type="checkbox" id="onlyUnread"> 未読のみ</label>
+      <label class="chk" title="厚労省の新着情報など、薬局と関係の薄い記事も表示します"><input type="checkbox" id="showAll"> 関連度の低い記事も表示</label>
+      <button class="btn small" id="btnMarkRead" type="button">表示中を既読にする</button>
+    </div>
+
+    <div id="summaryBar" class="summary"></div>
+    <div id="list" class="list"></div>
+    <div id="more" class="more"></div>
+
+    <section id="linksPage" class="links hidden" aria-label="情報源・リンク集"></section>
+
+    <footer class="foot">
+      <p>このページは各機関・各社の公開情報（公開ページや RSS）へのリンクをまとめたものです。内容の確認・判断は必ずリンク先の原文で行ってください。</p>
+      <p data-when="local">厚生労働省の情報は RSS ではなく公開ページから、同省ホームページ利用規約に基づき出典（リンク）を明示して取得しています。</p>
+      <p data-when="public">公開版は GitHub Actions で 1 日 3 回（7:30 / 12:30 / 17:30 ごろ）自動更新しています。ニュースサイトの記事は見出しとリンクのみ表示します。厚生労働省の情報は公開ページから、同省ホームページ利用規約に基づき出典（リンク）を明示して取得しています。</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="dlgHowTo" class="dlg">
+  <form method="dialog">
+    <h2 data-when="local">データの更新のしかた</h2>
+    <ol data-when="local">
+      <li>フォルダ内の <b>「更新.bat」</b> をダブルクリックすると、各サイトから最新情報を取得して、このページを開き直します（1〜2分かかります。黒い画面が出て、進み具合が表示されます）。</li>
+      <li>毎日自動で更新したい場合は <b>「自動更新を登録.bat」</b> をダブルクリックしてください。Windows のタスク スケジューラに「毎日 7:30 / 12:30 / 17:30」の更新が登録されます（解除は「自動更新を解除.bat」）。</li>
+      <li>スマホからも見たい場合は <b>「GitHubに公開.bat」</b> で GitHub Pages に公開できます（詳しくは README.md）。</li>
+      <li>情報源を増やしたい・減らしたい場合は <b>sources.json</b> を編集します（詳しくは README.md）。</li>
+    </ol>
+    <h2 data-when="public">このページについて</h2>
+    <ol data-when="public">
+      <li>GitHub Actions が毎日 <b>7:30 / 12:30 / 17:30 ごろ</b>に各サイトから情報を取得し、このページを更新します（反映まで数分〜10 分ほどかかります）。</li>
+      <li>スマホでは、ブラウザの共有メニューから <b>「ホーム画面に追加」</b> するとアプリのように開けます（iPhone は Safari の共有ボタン、Android は Chrome のメニュー）。</li>
+      <li>情報源や分類ルールを変えたいときは、PC のフォルダで <b>sources.json</b> を編集し、<b>「GitHubに公開.bat」</b> で公開し直します。</li>
+    </ol>
+    <p class="muted">「NEW」は前回このページを開いたあとに追加された記事、太字は未読の記事です。記事をクリックすると既読になります。</p>
+    <div class="dlg-actions"><button class="btn primary" value="close" type="submit">閉じる</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgWatch" class="dlg">
+  <form method="dialog" id="formWatch">
+    <h2>注目キーワード</h2>
+    <p class="muted">登録したキーワードを含む記事に「注目」マークが付き、左の「注目キーワード」で一覧できます。読点・改行・カンマで区切って入力してください。</p>
+    <textarea id="watchText" rows="4" placeholder="例：出荷停止, 限定出荷, 疑義解釈, 薬価, 電子処方箋"></textarea>
+    <div class="dlg-actions">
+      <button class="btn" value="cancel" type="button" id="btnWatchCancel">キャンセル</button>
+      <button class="btn primary" value="save" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data/items.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# 薬局情報ボード: GitHub Actions で 1 日 3 回収集し、GitHub Pages に公開する
+# - 収集は Windows PowerShell 5.1（windows-latest）で update.ps1 -Public を実行
+# - 履歴データ（data/items.json）は data ブランチに保存して次回に引き継ぐ
+# - main ブランチへの push でも実行される（設定変更の反映用）
+name: Update and publish
+
+on:
+  schedule:
+    - cron: '30 22 * * *'   # 07:30 JST
+    - cron: '30 3 * * *'    # 12:30 JST
+    - cron: '30 8 * * *'    # 17:30 JST
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-publish
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore history (data branch)
+        shell: pwsh
+        run: |
+          git fetch origin data 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            git worktree add data FETCH_HEAD
+            Write-Host "history restored from the data branch"
+          } else {
+            New-Item -ItemType Directory -Force data | Out-Null
+            Write-Host "no data branch yet: first run"
+          }
+          exit 0
+
+      - name: Set time zone to JST
+        shell: pwsh
+        run: tzutil /s "Tokyo Standard Time"
+
+      - name: Collect
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          .\update.ps1 -Public
+          exit $LASTEXITCODE
+
+      - name: Save history (data branch)
+        shell: pwsh
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          Set-Location data
+          if (-not (Test-Path .git)) {
+            git init -b data | Out-Null
+            git remote add origin "https://x-access-token:${env:TOKEN}@github.com/${env:GITHUB_REPOSITORY}.git"
+          } else {
+            git checkout -B data | Out-Null
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # items.js is regenerated from items.json on every run, so only the JSON is kept in history
+          git add items.json
+          if (git status --porcelain -- items.json) {
+            git commit -q -m "data: $(Get-Date -Format 'yyyy-MM-dd HH:mm') JST"
+            git push origin data
+          } else {
+            Write-Host "no data changes"
+          }
+          exit 0
+
+      - name: Build site folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force _site/assets, _site/data | Out-Null
+          Copy-Item index.html _site/
+          Copy-Item assets/* _site/assets/
+          Copy-Item data/items.js, data/items.json _site/data/
+          Get-ChildItem _site -Recurse -File | ForEach-Object { $_.FullName }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 3
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,5 @@
+# 収集データは GitHub Actions が data ブランチに保存するため、main には含めない
+data/
+公開URL.txt
+desktop.ini
+Thumbs.db

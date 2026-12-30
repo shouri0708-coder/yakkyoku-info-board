@@ -1,0 +1,281 @@
+{
+  "siteTitle": "薬局情報ボード",
+  "messages": {
+    "start": "情報の取得を開始します",
+    "done": "完了",
+    "registered": "自動更新タスクを登録しました（毎日 7:30 / 12:30 / 17:30 に実行）",
+    "removed": "自動更新タスクを解除しました",
+    "notfound": "自動更新タスクは登録されていません"
+  },
+  "publish": {
+    "repoName": "yakkyoku-info-board",
+    "description": "薬局情報ボード - 調剤報酬・安全性・供給・法令など薬局に関係する公的情報とニュースを1画面に集約"
+  },
+  "publishMessages": {
+    "intro": "GitHub Pages への公開（初回の設定、または変更の反映）を行います。必要なもの: GitHub アカウント（無料）とインターネット接続。",
+    "steps": "手順: 1) Git と GitHub CLI の確認・インストール  2) GitHub へのサインイン（ブラウザが開きます）  3) リポジトリの作成とアップロード  4) GitHub 上での初回実行と公開 URL の表示",
+    "pressEnter": "続けるには Enter キーを押してください（中止するにはこのウィンドウを閉じてください）",
+    "needWinget": "winget（アプリ インストーラー）が見つかりません。次のサイトから Git と GitHub CLI を手動でインストールしてから、もう一度実行してください。",
+    "installing": "{0} をインストールします。「このアプリがデバイスに変更を加えることを許可しますか？」と出たら「はい」を押してください…",
+    "installFailed": "{0} のインストールに失敗しました。手動でインストールしてから再実行してください: {1}",
+    "installedRestart": "インストールが完了しました。このウィンドウを閉じて、もう一度「GitHubに公開.bat」をダブルクリックしてください。",
+    "loginNeeded": "GitHub にサインインします。質問には Enter で答え、表示される 8 桁のコードを控えてから Enter を押すとブラウザが開きます。ブラウザでコードを入力し「Authorize github」を押してください。",
+    "loginFailed": "GitHub へのサインインができませんでした。もう一度実行してください。",
+    "loggedIn": "GitHub アカウント: {0}",
+    "repoCreate": "GitHub にリポジトリ {0} を作成します…",
+    "repoExists": "リポジトリ {0} は既にあります。変更をアップロードします。",
+    "repoFailed": "リポジトリを作成できませんでした。",
+    "nothingToCommit": "前回の公開から変更はありません。",
+    "pushing": "GitHub にアップロードしています…",
+    "pushFailed": "アップロードに失敗しました。表示されたエラーを確認してください。",
+    "pagesEnabled": "GitHub Pages を有効にしました。",
+    "pagesWarn": "GitHub Pages の設定に失敗しました（既に有効な場合は問題ありません）。",
+    "runWait": "GitHub 上で収集と公開を実行しています（3〜6 分かかります。このまましばらくお待ちください）…",
+    "runFailed": "GitHub 上の処理が失敗しました。ログの末尾を表示します。",
+    "done": "公開が完了しました。URL: {0}",
+    "doneNote": "反映まで数分かかることがあります。URL は「公開URL.txt」にも保存しました。スマホのブラウザで開き、「ホーム画面に追加」すると便利です。",
+    "urlFile": "公開URL.txt"
+  },
+  "categories": [
+    { "key": "reimbursement", "label": "調剤報酬・疑義解釈" },
+    { "key": "safety", "label": "安全性・DI" },
+    { "key": "supply", "label": "供給・出荷調整・回収" },
+    { "key": "law", "label": "法令・通知・パブコメ" },
+    { "key": "admin", "label": "行政・団体のお知らせ" },
+    { "key": "news", "label": "業界ニュース" }
+  ],
+  "relevance": "医薬|薬局|薬剤|薬事|薬価|薬機|調剤|処方|診療報酬|中医協|中央社会保険医療協議会|医療保険|保険医療機関|保険薬局|療養担当|療養の給付|麻薬|向精神|覚醒剤|大麻|指定薬物|後発|ジェネリック|バイオ後続|バイオシミラー|供給|副作用|添付文書|安全性情報|電子処方箋|オンライン資格確認|マイナ保険証|マイナンバーカード|医療DX|オーバードーズ|濫用|乱用|OTC|一般用|要指導|医療機器|厚生科学審議会|制度部会|感染症|インフルエンザ|新型コロナ|COVID|ワクチン|予防接種|在宅|健康サポート|疑義解釈|事務連絡|告示|施設基準|選定療養|長期収載|医療費|レセプト|審査支払|健康保険|高額療養費|公費|難病|緊急避妊|医療安全|ヒヤリ|介護保険|医療扶助|費用対効果|パブリックコメント|意見募集|医療機関|患者|医療提供|地域医療|かかりつけ|服薬|健康増進|生活習慣病|糖尿病|認知症|地震|薬局方",
+  "rules": [
+    { "pattern": "緊急安全性情報|安全性速報|イエローレター|ブルーレター", "tag": "緊急安全性情報", "category": "safety", "strong": true, "important": true },
+    { "pattern": "回収", "tag": "回収", "category": "supply", "strong": true, "important": true },
+    { "pattern": "出荷停止|供給停止|限定出荷|出荷調整|供給不安|供給不足|安定供給|供給状況|出荷量|供給再開|出荷再開", "tag": "供給", "category": "supply", "strong": true, "important": true },
+    { "pattern": "疑義解釈", "tag": "疑義解釈", "category": "reimbursement", "strong": true, "important": true },
+    { "pattern": "薬価改定|薬価基準|薬価収載|薬価", "tag": "薬価", "category": "reimbursement" },
+    { "pattern": "調剤報酬|診療報酬|中医協|中央社会保険医療協議会|選定療養|長期収載品|療養担当規則|療養の給付|施設基準|点数表|レセプト|審査支払|審査の一般的な取扱い|調剤医療費|医療費の動向|費用対効果|保険医療機関|保険薬局|医療保険|算定|加算|基本料|服薬管理指導料|薬学管理料|地域支援体制加算|後発医薬品調剤体制加算|かかりつけ薬剤師指導料", "tag": "調剤報酬", "category": "reimbursement" },
+    { "pattern": "薬機法|医薬品医療機器等法|薬剤師法|健康保険法|医療法|介護保険法|法律案|法案|改正法|政令|省令|告示|施行規則|施行令|施行期日|公布|パブリックコメント|意見募集|意見公募|官報|ガイドライン|指針|法令|条例", "tag": "法令", "category": "law" },
+    { "pattern": "通知|事務連絡|Q&A|Ｑ＆Ａ|質疑応答|協力依頼|周知", "tag": "通知" },
+    { "pattern": "使用上の注意|添付文書|電子添文|注意事項等情報|安全性情報|副作用|DSU|適正使用|RMP|リスク管理計画|重篤|安全対策|相互作用|禁忌|副反応|健康被害", "tag": "安全性", "category": "safety" },
+    { "pattern": "承認|新医薬品|後発医薬品|ジェネリック|バイオ後続品|バイオシミラー|一般的名称|再審査|再評価|日本薬局方|希少疾病|オーファン|一変|効能追加|用法用量", "tag": "医薬品情報", "category": "safety" },
+    { "pattern": "電子処方箋|オンライン資格確認|マイナ保険証|マイナンバーカード|医療DX|オンライン服薬指導|オンライン請求|電子カルテ|共通算定モジュール|資格確認書", "tag": "医療DX", "category": "admin" },
+    { "pattern": "麻薬|向精神薬|覚醒剤|大麻|指定薬物|濫用|乱用|オーバードーズ|OTC|一般用医薬品|要指導医薬品|スイッチ|販売制度|登録販売者|零売|薬局製剤|特定販売", "tag": "販売制度・OTC", "category": "law" },
+    { "pattern": "インフルエンザ|新型コロナ|COVID|感染症|ワクチン|予防接種|HPV|RSウイルス|麻しん|風しん|マイコプラズマ|百日咳|抗菌薬|手足口病|ノロ|結核", "tag": "感染症", "category": "admin" },
+    { "pattern": "ヒヤリ|医療安全|医療事故|誤投与|誤調剤|名称類似", "tag": "医療安全", "category": "safety" },
+    { "pattern": "薬局(?!方)|薬剤師|調剤|処方箋|服薬|かかりつけ|健康サポート|地域連携薬局|専門医療機関連携薬局|健康増進支援薬局|在宅", "tag": "薬局・薬剤師", "category": "admin" },
+    { "pattern": "介護|高齢者|認知症|居宅|訪問|地域包括", "tag": "介護・在宅", "category": "admin" },
+    { "pattern": "災害|地震|豪雨|台風|避難", "tag": "災害", "category": "admin" }
+  ],
+  "sources": [
+    {
+      "key": "mhlw-news", "name": "厚生労働省 新着情報", "short": "厚労省 新着", "group": "厚生労働省",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/new-info/index.html", "home": "https://www.mhlw.go.jp/stf/new-info/index.html",
+      "linkPattern": "^(https?://www\\.mhlw\\.go\\.jp)?/(stf|kinkyu|content|topics|houdou|shingi|seisakunitsuite|general|wp|toukei|bunya|iken|hourei)/",
+      "category": "admin", "classify": true, "filter": "relevance",
+      "desc": "厚労省の新着情報ページ（全分野・掲載日ごと）。薬局に関係しそうな記事だけを表示し、それ以外は「関連度の低い記事も表示」で見られます。RSS は再配布禁止のため使わず、公開ページから取得しています。"
+    },
+    {
+      "key": "mhlw-kinkyu", "name": "厚生労働省 緊急情報", "short": "厚労省 緊急", "group": "厚生労働省",
+      "type": "link", "url": "https://www.mhlw.go.jp/", "home": "https://www.mhlw.go.jp/",
+      "category": "admin",
+      "desc": "厚労省トップページの「緊急情報」欄（災害・感染症などの緊急のお知らせ）。",
+      "note": "RSS は再配布禁止のため自動取得していません。主な記事は新着情報ページ経由で取り込まれます。"
+    },
+    {
+      "key": "mhlw-yakkyoku", "name": "厚労省 薬局・薬剤師に関する情報", "short": "厚労省 薬局情報", "group": "厚生労働省",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakkyoku_yakuzai/index.html",
+      "category": "admin",
+      "desc": "薬局・薬剤師に関する厚労省の施策ページ。掲載資料（PDF等）が追加されると取り込みます。"
+    },
+    {
+      "key": "mhlw-hourei-tsuchi", "name": "厚労省 法令等DB 新着通知（登載準備中）", "short": "厚労省 新着通知", "group": "厚生労働省",
+      "type": "hourei-new", "url": "https://www.mhlw.go.jp/hourei/new/tsuchi/newindex.html", "home": "https://www.mhlw.go.jp/hourei/",
+      "category": "law", "classify": true, "filter": "relevance",
+      "relevantBureaus": ["医薬局", "保険局", "医政局", "健康・生活衛生局", "老健局"],
+      "desc": "厚労省が発出した通知・事務連絡の新着一覧（法令等データベースサービス）。医薬局・保険局・医政局などの通知を取り込みます。"
+    },
+    {
+      "key": "mhlw-hourei-hourei", "name": "厚労省 法令等DB 新着法令（登載準備中）", "short": "厚労省 新着法令", "group": "厚生労働省",
+      "type": "hourei-new", "url": "https://www.mhlw.go.jp/hourei/new/hourei/newindex.html", "home": "https://www.mhlw.go.jp/hourei/",
+      "category": "law", "classify": true, "filter": "relevance",
+      "relevantBureaus": ["医薬局", "保険局", "医政局", "健康・生活衛生局", "老健局"],
+      "desc": "厚労省所管の法律・政令・省令・告示の新着一覧（法令等データベースサービス）。"
+    },
+    { "key": "mhlw-hourei-top", "name": "厚労省 法令等データベースサービス", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/hourei/", "desc": "厚労省所管の法令・通知を検索できる公式データベース。" },
+    { "key": "mhlw-hanbai", "name": "厚労省 医薬品の販売制度", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082514.html", "desc": "要指導・一般用医薬品の販売制度、濫用防止、特定販売などの制度ページ。" },
+    { "key": "mhlw-od", "name": "厚労省 一般用医薬品の乱用（薬剤師・登録販売者向け）", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/index_00033.html", "desc": "オーバードーズ対策、指定濫用防止医薬品の販売ルールなど。" },
+    { "key": "mhlw-online-fukuyaku", "name": "厚労省 オンライン服薬指導", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakkyoku_yakuzai/onlinefukuyaku.html", "desc": "オンライン服薬指導の実施要領・Q&A。" },
+    { "key": "mhlw-kinou", "name": "厚労省 地域における薬局機能に係る体制", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/00001.html", "desc": "地域連携薬局・専門医療機関連携薬局・健康増進支援薬局などの薬局機能に関する制度ページ。" },
+    { "key": "mhlw-kinoujouhou", "name": "厚労省 薬局機能情報提供制度", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kinoujouhou/index.html", "desc": "薬局機能情報の報告・公表制度。" },
+    { "key": "mhlw-denshi", "name": "厚労省 電子処方箋", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/denshishohousen.html", "desc": "電子処方箋の導入・運用に関する公式ページ。" },
+    { "key": "mhlw-online-shikaku", "name": "厚労省 オンライン資格確認（医療機関・薬局向け）", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/newpage_08280.html", "desc": "マイナ保険証・オンライン資格確認の医療機関・薬局向け情報。" },
+    { "key": "mhlw-online-seikyu", "name": "厚労省 保険医療機関・薬局におけるオンライン請求等", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000190624_00001.html", "desc": "レセプトのオンライン請求に関する情報。" },
+    { "key": "mhlw-formulary", "name": "厚労省 地域フォーミュラリについて", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000190624_00005.html", "desc": "地域フォーミュラリのガイドライン等。" },
+    { "key": "mhlw-selfmed", "name": "厚労省 セルフメディケーション税制", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124853.html", "desc": "対象品目リストなど。" },
+    { "key": "mhlw-kouhatsu", "name": "厚労省 後発医薬品・バイオシミラーの使用促進", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/index.html", "desc": "後発医薬品の使用促進策、品質確保、安定供給に関する総合ページ。" },
+    { "key": "kouseikyoku", "name": "地方厚生（支）局 一覧", "group": "厚生労働省", "type": "link", "url": "https://www.mhlw.go.jp/kouseiroudoushou/shozaiannai/chihoukouseikyoku.html", "desc": "施設基準の届出、個別指導、地方厚生局からの事務連絡は各厚生局のサイトで確認します。" },
+
+    {
+      "key": "mhlw-r8", "name": "厚労省 令和８年度診療報酬改定について", "short": "R8改定ページ", "group": "調剤報酬・保険",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/newpage_67729.html",
+      "category": "reimbursement",
+      "desc": "令和８年度診療報酬改定の告示・通知・疑義解釈資料（その１〜）・訂正通知がまとまった公式ページ。資料が追加されると取り込みます。"
+    },
+    {
+      "key": "mhlw-chuikyo", "name": "中医協 総会（開催一覧・資料）", "short": "中医協 総会", "group": "調剤報酬・保険",
+      "type": "chuikyo", "url": "https://www.mhlw.go.jp/stf/shingi/shingi-chuo_128154.html",
+      "category": "reimbursement",
+      "titleFormat": "中医協 総会（第{0}回）：{1}", "joiner": "／",
+      "desc": "中央社会保険医療協議会 総会の開催日・議題・資料へのリンク。薬価改定や診療報酬改定の議論を追えます。"
+    },
+    {
+      "key": "mhlw-yakka", "name": "厚労省 医療保険が適用される医薬品（薬価基準収載品目リスト）", "short": "薬価基準リスト", "group": "調剤報酬・保険",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000078916.html",
+      "category": "reimbursement", "linkPattern": "/topics/|/shohosen_",
+      "desc": "薬価基準収載品目リスト・一般名処方マスタ（適用日ごとのページ）。更新されると取り込みます。"
+    },
+    {
+      "key": "ssk", "name": "DX審査支払機構（旧 支払基金）更新情報", "short": "DX審査支払機構", "group": "調剤報酬・保険",
+      "type": "ssk", "url": "https://www.ssk.or.jp/", "home": "https://www.ssk.or.jp/",
+      "category": "admin", "classify": true,
+      "desc": "審査支払機関トップページの更新情報（マスター更新、審査の一般的な取扱い、プレスリリース等）。"
+    },
+    { "key": "mhlw-shinryo-kaitei", "name": "厚労省 診療報酬改定について（総合）", "group": "調剤報酬・保険", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000106602.html", "desc": "過去から最新までの診療報酬改定の総合ページ。" },
+    { "key": "mhlw-shinryo-info", "name": "厚労省 診療報酬関連情報", "group": "調剤報酬・保険", "type": "link", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21053.html", "desc": "施設基準、長期収載品の選定療養など診療報酬に関連する情報のまとめ。" },
+    { "key": "ssk-shinsa", "name": "DX審査支払機構 診療報酬の審査", "group": "調剤報酬・保険", "type": "link", "url": "https://www.ssk.or.jp/shinryohoshu/index.html", "desc": "審査情報提供事例、審査の一般的な取扱い（調剤）など。" },
+    { "key": "iryohoken-portal", "name": "医療機関等向け総合ポータルサイト", "group": "調剤報酬・保険", "type": "link", "url": "https://iryohokenjyoho.service-now.com/csm", "desc": "オンライン資格確認・電子処方箋の申請、各種お知らせ（要ログイン機能あり）。" },
+
+    {
+      "key": "pmda-safety", "name": "PMDA 新着情報（安全対策）", "short": "PMDA 安全対策", "group": "医薬品安全性・DI",
+      "type": "rss", "url": "https://www.pmda.go.jp/rss_018.xml", "home": "https://www.pmda.go.jp/safety/0001.html",
+      "category": "safety",
+      "desc": "使用上の注意の改訂指示、回収情報、安全性情報、適正使用のお願いなど安全対策関連の新着。"
+    },
+    {
+      "key": "pmda-review", "name": "PMDA 新着情報（承認審査）", "short": "PMDA 承認審査", "group": "医薬品安全性・DI",
+      "type": "rss", "url": "https://www.pmda.go.jp/rss_021.xml", "home": "https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html",
+      "category": "safety",
+      "desc": "新医薬品・後発医薬品の承認品目一覧、審査報告書などの新着。"
+    },
+    {
+      "key": "pmda-all", "name": "PMDA 新着情報（すべて）", "short": "PMDA その他", "group": "医薬品安全性・DI",
+      "type": "rss", "url": "https://www.pmda.go.jp/rss_015.xml", "home": "https://www.pmda.go.jp/",
+      "category": "admin",
+      "desc": "PMDA トップページの新着情報すべて（安全対策・承認審査に含まれないお知らせ類）。"
+    },
+    {
+      "key": "mhlw-safety", "name": "厚労省 医薬品等安全性関連情報", "short": "厚労省 安全性情報", "group": "医薬品安全性・DI",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/iyaku/index.html",
+      "category": "safety",
+      "desc": "厚労省の医薬品等安全性関連情報ページ。掲載資料が追加されると取り込みます。"
+    },
+    {
+      "key": "hiyari", "name": "薬局ヒヤリ・ハット事例収集・分析事業 おしらせ", "short": "薬局ヒヤリ・ハット", "group": "医薬品安全性・DI",
+      "type": "hiyari", "url": "https://www.yakkyoku-hiyari.jcqhc.or.jp/", "home": "https://www.yakkyoku-hiyari.jcqhc.or.jp/",
+      "category": "safety", "lockCategory": true,
+      "desc": "日本医療機能評価機構の薬局ヒヤリ・ハット事業。「共有すべき事例」の公開や報告書の発行を取り込みます。"
+    },
+    { "key": "pmda-recall", "name": "PMDA 回収情報（医薬品）", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/recall-info/0002.html", "desc": "クラスI〜III の回収情報一覧。" },
+    { "key": "pmda-revision", "name": "PMDA 使用上の注意の改訂指示通知", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/revision-of-precautions/0001.html", "desc": "厚労省からの改訂指示通知の一覧。" },
+    { "key": "pmda-esc", "name": "PMDA 緊急安全性情報・安全性速報", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/esc-rsc/0001.html", "desc": "イエローレター・ブルーレターの一覧。" },
+    { "key": "pmda-safety-info", "name": "PMDA 医薬品・医療機器等安全性情報", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/safety-info/0043.html", "desc": "厚労省が毎月発行する安全性情報。" },
+    { "key": "pmda-dsu", "name": "PMDA DSU（医薬品安全対策情報）", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/dsu/0001.html", "desc": "日薬連が発行する DSU の PMDA 掲載ページ。" },
+    { "key": "dsu-system", "name": "DSU 電子版（日本製薬団体連合会）", "group": "医薬品安全性・DI", "type": "link", "url": "https://dsu-system.jp/Web/", "desc": "DSU の電子版閲覧サイト。" },
+    { "key": "pmda-properuse", "name": "PMDA 関係学会等からの適正使用のお知らせ", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/drugs/calling-attention/properly-use-alert/0001.html", "desc": "学会等からの適正使用に関する注意喚起。" },
+    { "key": "pmda-package", "name": "PMDA 添付文書等情報検索（医療用医薬品）", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/", "desc": "電子添文・インタビューフォーム・RMP の検索。" },
+    { "key": "pmda-newdrugs", "name": "PMDA 新医薬品の承認品目一覧", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html", "desc": "新医薬品の承認状況と審査報告書。" },
+    { "key": "pmda-medinavi", "name": "PMDA メディナビ（メール配信登録）", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.pmda.go.jp/safety/info-services/medi-navi/0007.html", "desc": "緊急安全性情報や改訂指示をメールで受け取れる公式サービス。未登録なら登録をおすすめします。" },
+    { "key": "nichiyaku-druginfo", "name": "日本薬剤師会 医薬品情報", "group": "医薬品安全性・DI", "type": "link", "url": "https://www.nichiyaku.or.jp/yakuzaishi/drug-info", "desc": "日薬がまとめる医薬品情報（薬剤師向け）。" },
+
+    {
+      "key": "mhlw-supply-status", "name": "厚労省 医療用医薬品供給状況（Excel 一覧）", "short": "供給状況 一覧", "group": "供給・出荷調整・回収",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/04_00003.html",
+      "category": "supply", "important": true, "keepLatestOnly": true,
+      "desc": "製造販売業者の届出に基づく限定出荷・供給停止の個別品目一覧（Excel、原則毎日更新）。最新ファイルを1件として表示します。"
+    },
+    {
+      "key": "mhlw-supply-measures", "name": "厚労省 医薬品等の供給不安への対応について", "short": "供給不安への対応", "group": "供給・出荷調整・回収",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/index_00006.html",
+      "category": "supply",
+      "desc": "供給不安への対応（協力依頼の事務連絡、安定供給策など）の総合ページ。資料が追加されると取り込みます。"
+    },
+    {
+      "key": "mhlw-supply-survey", "name": "厚労省 医薬品供給にかかる調査結果（月次）", "short": "供給 調査結果", "group": "供給・出荷調整・回収",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/04_00002.html",
+      "category": "supply",
+      "desc": "限定出荷・供給停止の品目数など、月ごとの集計結果。"
+    },
+    {
+      "key": "mhlw-recall", "name": "厚労省 医薬品等回収関連情報", "short": "厚労省 回収情報", "group": "供給・出荷調整・回収",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kaisyu/index.html",
+      "category": "supply",
+      "desc": "厚労省の回収関連情報ページ。掲載資料が追加されると取り込みます。"
+    },
+    { "key": "supply-system", "name": "医薬品安定供給・流通確認システム（供給状況一覧）", "group": "供給・出荷調整・回収", "type": "link", "url": "https://iyakuhin-kyokyu.mhlw.go.jp/public/supply-status-list", "desc": "厚労省の公式システム。品目名・成分名で限定出荷・供給停止の状況を検索できます（2026年3月31日稼働）。" },
+    { "key": "dsjp", "name": "DSJP 医薬品供給状況データベース", "group": "供給・出荷調整・回収", "type": "link", "url": "https://drugshortage.jp/", "desc": "民間（一般社団法人 asTas）運営の横断検索データベース。", "note": "民間サイト。自動取得には対応していません。" },
+    { "key": "closedi", "name": "CloseDi", "group": "供給・出荷調整・回収", "type": "link", "url": "https://closedi.jp/", "desc": "供給状況・経過措置・選定療養対象などを横断検索できる民間サイト。", "note": "民間サイト。自動取得には対応していません。" },
+    { "key": "fpmaj", "name": "日本製薬団体連合会（日薬連）", "group": "供給・出荷調整・回収", "type": "link", "url": "https://www.fpmaj.gr.jp/", "desc": "製薬団体の連合会。安定供給や DSU に関する情報。", "note": "サイト構造上、自動取得には対応していません。" },
+
+    {
+      "key": "egov-pcm", "name": "e-Gov パブリックコメント（厚労省・医薬関連）", "short": "パブコメ", "group": "法令・通知・パブコメ",
+      "type": "rss", "url": "https://public-comment.e-gov.go.jp/rss/pcm_list.xml", "home": "https://public-comment.e-gov.go.jp/pcm/list",
+      "category": "law", "lockCategory": true,
+      "relevance": "厚生労働省|こども家庭庁|医薬|薬局|薬剤師|調剤|麻薬|向精神薬|医療機器|医療保険|健康保険|診療報酬|介護|医療",
+      "desc": "新しく公示された意見募集（パブリックコメント）。厚労省所管や医薬関連の案件を表示します。"
+    },
+    {
+      "key": "mhlw-yakkiho", "name": "厚労省 令和７年の薬機法等改正について", "short": "薬機法改正", "group": "法令・通知・パブコメ",
+      "type": "mhlw-page", "url": "https://www.mhlw.go.jp/stf/newpage_58083.html",
+      "category": "law",
+      "desc": "令和７年改正薬機法（令和7年法律第37号）の概要、政令・省令・告示、施行通知がまとまった公式ページ。資料が追加されると取り込みます。"
+    },
+    { "key": "egov-pcm-list", "name": "e-Gov パブリック・コメント 案件一覧", "group": "法令・通知・パブコメ", "type": "link", "url": "https://public-comment.e-gov.go.jp/pcm/list", "desc": "所管省庁で絞り込んで意見募集中の案件を確認できます。" },
+    { "key": "egov-law-yakkiho", "name": "薬機法 条文（e-Gov 法令検索）", "group": "法令・通知・パブコメ", "type": "link", "url": "https://laws.e-gov.go.jp/law/335AC0000000145", "desc": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律。" },
+    { "key": "egov-law-yakuzaishi", "name": "薬剤師法 条文（e-Gov 法令検索）", "group": "法令・通知・パブコメ", "type": "link", "url": "https://laws.e-gov.go.jp/law/335AC0000000146", "desc": "薬剤師法の現行条文。" },
+    { "key": "kanpo", "name": "官報発行サイト", "group": "法令・通知・パブコメ", "type": "link", "url": "https://www.kanpo.go.jp/", "desc": "法令の公布は官報で行われます（2025年4月から電子化）。" },
+
+    {
+      "key": "nichiyaku-all", "name": "日本薬剤師会 お知らせ（全てのみなさまへ）", "short": "日薬 お知らせ", "group": "薬剤師会・関係団体",
+      "type": "nichiyaku", "url": "https://www.nichiyaku.or.jp/news?t=1", "home": "https://www.nichiyaku.or.jp/",
+      "category": "admin", "classify": true,
+      "desc": "日本薬剤師会の一般向けお知らせ。"
+    },
+    {
+      "key": "nichiyaku-ph", "name": "日本薬剤師会 お知らせ（薬剤師のみなさまへ）", "short": "日薬 薬剤師向け", "group": "薬剤師会・関係団体",
+      "type": "nichiyaku", "url": "https://www.nichiyaku.or.jp/news?t=2", "home": "https://www.nichiyaku.or.jp/yakuzaishi",
+      "category": "admin", "classify": true,
+      "desc": "日本薬剤師会の薬剤師向け・会員向けお知らせ（会員向けは閲覧にログインが必要です）。"
+    },
+    { "key": "nichiyaku-pharmacyinfo", "name": "日本薬剤師会 薬局関連情報", "group": "薬剤師会・関係団体", "type": "link", "url": "https://www.nichiyaku.or.jp/yakuzaishi/pharmacy-info", "desc": "薬局業務に関する日薬のまとめ情報。" },
+    { "key": "nppa", "name": "日本保険薬局協会（NPhA）", "group": "薬剤師会・関係団体", "type": "link", "url": "https://www.nippon-pa.org/", "desc": "保険薬局の業界団体。調査資料や要望書など。", "note": "自動取得には対応していません。" },
+    { "key": "jpec", "name": "日本薬剤師研修センター", "group": "薬剤師会・関係団体", "type": "link", "url": "https://www.jpec.or.jp/", "desc": "研修認定薬剤師制度、研修情報。" },
+    { "key": "jshp", "name": "日本病院薬剤師会", "group": "薬剤師会・関係団体", "type": "link", "url": "https://www.jshp.or.jp/", "desc": "病院薬剤師会のお知らせ（DI・安全性情報も掲載）。" },
+    { "key": "jcqhc", "name": "日本医療機能評価機構（医療安全情報）", "group": "薬剤師会・関係団体", "type": "link", "url": "https://www.jcqhc.or.jp/", "desc": "医療事故情報収集等事業の医療安全情報。", "note": "自動取得には対応していません。" },
+
+    {
+      "key": "yakuji", "name": "薬事日報", "short": "薬事日報", "group": "業界ニュース",
+      "type": "rss", "url": "https://www.yakuji.co.jp/feed", "home": "https://www.yakuji.co.jp/",
+      "category": "news", "lockCategory": true, "publicNoSummary": true,
+      "desc": "薬事日報のヘッドラインニュース。毎日の「行政情報リスト」も含みます。"
+    },
+    {
+      "key": "yakuyomi", "name": "薬＋読（薬読）", "short": "薬読", "group": "業界ニュース",
+      "type": "rss", "url": "https://yakuyomi.jp/feed/", "home": "https://yakuyomi.jp/",
+      "category": "news", "lockCategory": true, "publicNoSummary": true,
+      "desc": "薬剤師向けの解説コラム（調剤報酬や制度のわかりやすい解説が多い）。"
+    },
+    {
+      "key": "dgs", "name": "ドラビズ on-line", "short": "ドラビズ", "group": "業界ニュース",
+      "type": "rss", "url": "https://www.dgs-on-line.com/articles/newest.rss", "home": "https://www.dgs-on-line.com/",
+      "category": "news", "lockCategory": true, "publicNoSummary": true,
+      "desc": "ドラッグストア・薬局業界のニュース（OTC・行政の動きなど）。"
+    },
+    {
+      "key": "nikkei-med", "name": "日経メディカル／日経DI（総合RSS）", "short": "日経DI", "group": "業界ニュース",
+      "type": "rss", "url": "https://medical.nikkeibp.co.jp/all/info/feed/index.rdf", "home": "https://medical.nikkeibp.co.jp/inc/all/di/",
+      "category": "news", "lockCategory": true, "publicNoSummary": true, "linkRelevance": "/di/|/drug/",
+      "relevance": "薬局|薬剤師|調剤|処方|医薬品|薬価|後発|ジェネリック|服薬|添付文書|副作用|OTC|疑義解釈|診療報酬|供給|出荷|薬の|薬が|薬を|剤",
+      "desc": "日経メディカル Online の総合 RSS から、日経DI（薬剤師向け）と薬に関する記事を表示します。記事本文の閲覧には会員登録が必要な場合があります。"
+    },
+    { "key": "answers", "name": "AnswersNews（製薬業界ニュース）", "group": "業界ニュース", "type": "link", "url": "https://answers.and-pro.jp/pharmanews/", "desc": "製薬業界の動向、薬価・新薬のニュース。", "note": "アクセス制限のため自動取得には対応していません。" },
+    { "key": "mix", "name": "ミクスOnline", "group": "業界ニュース", "type": "link", "url": "https://www.mixonline.jp/", "desc": "製薬・医療行政ニュース。", "note": "アクセス制限のため自動取得には対応していません。" }
+  ]
+}
